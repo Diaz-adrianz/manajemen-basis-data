@@ -1,19 +1,50 @@
 name: mbd_14
 
 services:
-  elasticsearch:
+  node-1:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
-    container_name: es01
-    ports:
-      - '9200:9200'
+    container_name: node-1
     environment:
       - ES_JAVA_OPTS=-Xms1g -Xmx1g
     ulimits:
       memlock: { soft: -1, hard: -1 }
+    ports: ['9200:9200']
     volumes:
-      - ./elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
-      - esdata:/usr/share/elasticsearch/data
+      - ./clusters/node-1.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      - node_1:/usr/share/elasticsearch/data
+    networks: [cluster_net]
+
+  node-2:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
+    container_name: node-2
+    environment:
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    ports: ['9201:9200']
+    volumes:
+      - ./clusters/node-2.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      - node_2:/usr/share/elasticsearch/data
+    networks: [cluster_net]
+
+  node-3:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
+    container_name: node-3
+    environment:
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    ports: ['9202:9200']
+    volumes:
+      - ./clusters/node-3.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      - node_3:/usr/share/elasticsearch/data
+    networks: [cluster_net]
 
 volumes:
-  esdata:
+  node_1:
+  node_2:
+  node_3:
+
+networks:
+  cluster_net:
 

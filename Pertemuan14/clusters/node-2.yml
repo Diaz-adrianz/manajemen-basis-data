@@ -1,0 +1,7 @@
+cluster.name: mbd-14-cluster
+node.name: node-2
+network.host: 0.0.0.0
+discovery.seed_hosts: ['node-1', 'node-2', 'node-3']
+cluster.initial_master_nodes: ['node-1', 'node-2', 'node-3']
+xpack.security.enabled: false
+

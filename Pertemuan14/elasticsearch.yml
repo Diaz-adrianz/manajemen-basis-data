@@ -1,6 +1,0 @@
-cluster.name: mbd_14
-node.name: node-1
-network.host: 0.0.0.0
-discovery.type: single-node
-xpack.security.enabled: false
-
